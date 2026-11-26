@@ -63,12 +63,18 @@ dependencies = [
   "exceptiongroup~=1.2.0",
   "glom>=23.3",
   "jsonschema~=4.25.1",
-  "mcp==1.29.0",
-  "opentelemetry-api~=1.37.0",
-  "opentelemetry-sdk~=1.37.0",
-  "opentelemetry-exporter-otlp-proto-http~=1.37.0",
-  "opentelemetry-instrumentation-requests~=0.58b0",
-  "opentelemetry-instrumentation-threading~=0.58b0",
+  # "mcp==1.29.0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "mcp==1.30.0",
+  # "opentelemetry-api~=1.37.0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "opentelemetry-api~=1.45.2",
+  # "opentelemetry-sdk~=1.37.0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "opentelemetry-sdk~=1.45.2",
+  # "opentelemetry-exporter-otlp-proto-http~=1.37.0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "opentelemetry-exporter-otlp-proto-http~=1.45.2",
+  # "opentelemetry-instrumentation-requests~=0.58b0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "opentelemetry-instrumentation-requests~=0.66b2",
+  # "opentelemetry-instrumentation-threading~=0.58b0",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "opentelemetry-instrumentation-threading~=0.66b2",
   "packaging>=21.0",
   "peewee~=3.14",
   "pyjwt[crypto]>=2.15.0,<3",
@@ -81,7 +87,8 @@ dependencies = [
   "tomli~=2.4.0",
   "typing-extensions~=4.2",
   "urllib3~=2.0",
-  "wcmatch~=8.3",
+  # "wcmatch~=8.3",  # superseded: CVE fix (Dependabot root fix 2026-11-26)
+  "wcmatch>=8.3",
   "pywin32==311; sys_platform == 'win32'",
 ]
 
