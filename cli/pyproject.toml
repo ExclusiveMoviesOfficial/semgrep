@@ -63,12 +63,12 @@ dependencies = [
   "exceptiongroup~=1.2.0",
   "glom>=23.3",
   "jsonschema~=4.25.1",
-  "mcp==1.29.0",
-  "opentelemetry-api~=1.37.0",
-  "opentelemetry-sdk~=1.37.0",
-  "opentelemetry-exporter-otlp-proto-http~=1.37.0",
-  "opentelemetry-instrumentation-requests~=0.58b0",
-  "opentelemetry-instrumentation-threading~=0.58b0",
+  "mcp==1.30.0",  # 1.29.0 carries CVE-2026-59951, -116685, -116684, -116686, -115563; 1.30.0 is the 1.x fix (2.2.0 also fixes, but a major is not taken here)
+  "opentelemetry-api~=1.45.2",  # 1.37.0 carries CVE-2026-114603 (fixed 1.45.1) and CVE-2026-126360 (fixed 1.45.2)
+  "opentelemetry-sdk~=1.45.2",  # moves with the api: sdk 1.45.2 requires api==1.45.2 and semantic-conventions 0.66b2
+  "opentelemetry-exporter-otlp-proto-http~=1.45.2",  # same wave as the api and sdk
+  "opentelemetry-instrumentation-requests~=0.66b2",  # 0.66b2 is the release that pins semantic-conventions 0.66b2, which sdk 1.45.2 requires
+  "opentelemetry-instrumentation-threading~=0.66b2",  # same wave as the requests instrumentation
   "packaging>=21.0",
   "peewee~=3.14",
   "pyjwt[crypto]>=2.15.0,<3",
@@ -81,7 +81,7 @@ dependencies = [
   "tomli~=2.4.0",
   "typing-extensions~=4.2",
   "urllib3~=2.0",
-  "wcmatch~=8.3",
+  "wcmatch~=11.2",  # 8.x carries CVE-2026-132276; the fix is 11.2, and there is no fix inside 8.x
   "pywin32==311; sys_platform == 'win32'",
 ]
 
