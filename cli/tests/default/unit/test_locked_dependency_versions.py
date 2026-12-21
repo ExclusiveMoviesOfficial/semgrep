@@ -9,14 +9,21 @@ regenerated back into an advisory range.
 A fixture under `cli/tests/` is deliberately NOT covered here: those manifests
 exist to be vulnerable, and their alerts are recorded in `.github/dependabot.yml`
 with the reason.
+
+Runs on the Python floor this project declares (>=3.10): tomllib arrived in 3.11, so
+the import falls back to tomli, which is already a declared dependency.
 """
 
 from __future__ import annotations
 
 import json
 import re
-import tomllib
 from pathlib import Path
+
+try:  # Python 3.11+
+    import tomllib
+except ModuleNotFoundError:  # the floor this project declares, >=3.10
+    import tomli as tomllib
 
 import pytest
 
